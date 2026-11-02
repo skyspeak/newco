@@ -1,0 +1,288 @@
+{
+  "asof": "2026-10-22",
+  "reading": "Five sectors, reconciled on 22 Oct 2026 with the activity map at skyspeak.github.io/newco. The map has 11 clusters. This list keeps the five where a 12 Oct chart name meets a firm the map has placed. Nvidia is the only chart name on both lists, and it stays in Platforms, silicon and content systems.",
+  "bias": {
+    "include": "These five sectors are activity-map clusters where a chart name meets a placed firm. A fundraise list joins one only the way the map places a name: two shared canonical capability tags.",
+    "exclude": [
+      "small businesses",
+      "solopreneurs",
+      "shops that never raise"
+    ],
+    "clarifications": [
+      "AI is not a sector. A tool or a job title is not a sector.",
+      "One shared word is not a match.",
+      "The five 2026 rankings are large employers. They are not a census of VC-funded startups.",
+      "The 12 Oct charts are a VC grant window and a drawdown list. A name on those charts does not join a cluster unless the map has already placed it.",
+      "Index labels are what the rankings called the firm. The cluster is the work. The drift is the gap between them."
+    ]
+  },
+  "reconciled": [
+    {
+      "name": "Nvidia",
+      "chart": "Grouped with CoreWeave, Groq, and Baseten as the machines a model runs on.",
+      "map": "In Platforms, silicon and content systems, with Adobe, Amazon, AMD, Apple, Google, Microsoft, and 11 other index firms. The shared tags are semiconductor design and fabrication, a productivity suite, a mobile OS, hybrid cloud, and a developer platform.",
+      "reading": "The map placement stands. The chart grouping is a grant outcome, not a sector. CoreWeave, Groq, and Baseten are not on the rankings and are not placed."
+    }
+  ],
+  "sector_drift": [
+    {
+      "id": "platforms-silicon",
+      "map_cluster": 2,
+      "name": "Platforms, silicon and content systems",
+      "was": "The rankings file these firms as software development, information technology, semiconductor manufacturing, and entertainment.",
+      "becoming": "Chip design and fabrication, a productivity suite, a mobile OS, hybrid cloud, and a developer platform. Nvidia stays in this cluster. It is not its own machines sector.",
+      "on_index": 18,
+      "companies": [
+        "NVIDIA",
+        "Visibl Semiconductors"
+      ],
+      "not_placed": [
+        "CoreWeave",
+        "Groq",
+        "Baseten"
+      ],
+      "sources": [
+        "2026-indexes",
+        "2026-10-12-charts"
+      ],
+      "note": "The other index firms in this cluster include Adobe, Amazon, AMD, Apple, Cadence, Google, Intel, Meta, Microsoft, and Samsung. Visibl Semiconductors is the 2025\u201326 firm the map placed on design-and-fab tags."
+    },
+    {
+      "id": "money-movement",
+      "map_cluster": 1,
+      "name": "Money movement, risk and claims",
+      "was": "The rankings file this work as financial services, insurance, and banking.",
+      "becoming": "Fraud detection, digital banking, transaction processing, claims, and capital markets. A venue is this work when the map can place it.",
+      "on_index": 23,
+      "companies": [
+        "Panta",
+        "InventoryQuant",
+        "Sequence Markets",
+        "Copperlane",
+        "ClaimGlide"
+      ],
+      "not_placed": [
+        "Polymarket",
+        "Kalshi"
+      ],
+      "sources": [
+        "2026-indexes",
+        "2026-10-12-charts"
+      ],
+      "note": "23 index firms, including JPMorganChase, Capital One, and Progressive. Sequence Markets is the firm the map placed on capital-markets and transaction-processing tags. Polymarket and Kalshi are on the 12 Oct chart and are not placed."
+    },
+    {
+      "id": "hardware-defense",
+      "map_cluster": 5,
+      "name": "Engineered hardware and defense systems",
+      "was": "The rankings file this work as motor vehicles, aerospace, and defense and space.",
+      "becoming": "Vehicle programs and electronic warfare, already staffed at listed OEMs and defense firms. A chart group called defense and robotics does not open a new sector.",
+      "on_index": 13,
+      "companies": [
+        "Congruent",
+        "RoboDock",
+        "Seeing Systems"
+      ],
+      "not_placed": [
+        "Helsing",
+        "Saronic",
+        "Figure",
+        "SpaceX"
+      ],
+      "sources": [
+        "2026-indexes",
+        "2026-10-12-charts"
+      ],
+      "note": "Index firms include Boeing, Lockheed Martin, Northrop Grumman, RTX, Ford, GM, and Toyota. The three names above are the 2025\u201326 firms the map placed. Warehouse robots are the store-network cluster, and that fact does not place Figure either."
+    },
+    {
+      "id": "advisory",
+      "map_cluster": 6,
+      "name": "Advisory, assurance and systems integration",
+      "was": "The rankings file this work as IT services, consulting, and professional services.",
+      "becoming": "Consulting, audit, tax, and transaction advisory. LegalOS is placed on those tags. Harvey and Legora have no profile, so the word legal does not put them here.",
+      "on_index": 12,
+      "companies": [
+        "LegalOS"
+      ],
+      "not_placed": [
+        "Harvey",
+        "Legora"
+      ],
+      "sources": [
+        "2026-indexes",
+        "2026-10-12-charts"
+      ],
+      "note": "12 index firms, including Deloitte, Accenture, PwC, and EY. LegalOS is the 2025\u201326 firm placed on advisory tags. Harvey and Legora are on the chart and are not placed."
+    },
+    {
+      "id": "entertainment",
+      "map_cluster": 9,
+      "name": "Destination entertainment and parks",
+      "was": "The rankings file this work as entertainment, and in one case telecommunications.",
+      "becoming": "Content operations and park operations. Generative video joins when the map can place the production work, not because a chart says video.",
+      "on_index": 5,
+      "companies": [
+        "Martini"
+      ],
+      "not_placed": [
+        "Runway"
+      ],
+      "sources": [
+        "2026-indexes",
+        "2026-10-12-charts"
+      ],
+      "note": "Index firms: Disney, Comcast, AMC, Cinemark, and Major League Baseball. Martini is the 2025\u201326 firm placed on film, distribution, and park tags."
+    }
+  ],
+  "skills": [
+    {
+      "sector": "platforms-silicon",
+      "skill": "Software engineering, hardware engineering, semiconductor engineering, and research. Read from the map's staffed families for this cluster. This is not a job post at Nvidia.",
+      "inferred": true
+    },
+    {
+      "sector": "money-movement",
+      "skill": "Software engineering, risk and compliance, and data work inside payments, claims, and markets. Read from the map's staffed families for this cluster.",
+      "inferred": true
+    },
+    {
+      "sector": "hardware-defense",
+      "skill": "Manufacturing and assembly, plus the software on the vehicle or the weapon program. Read from the map's staffed families for this cluster.",
+      "inferred": true
+    },
+    {
+      "sector": "advisory",
+      "skill": "Consulting, audit, assurance, and tax. Read from the map's staffed families for this cluster.",
+      "inferred": true
+    },
+    {
+      "sector": "entertainment",
+      "skill": "Theater and park operations, and the software behind the content. Read from the map's staffed families for this cluster.",
+      "inferred": true
+    }
+  ],
+  "non_sectors": [
+    {
+      "id": "ai-as-a-name",
+      "name": "AI",
+      "why": "A label, not a cluster. The map places 2025\u201326 firms by capability tags and ignores a YC industry string. On the drawdown chart, Olive and Builder.ai wore the label and stayed services businesses.",
+      "companies": [
+        "Olive AI",
+        "Builder.ai"
+      ]
+    },
+    {
+      "id": "model-lab",
+      "name": "A model lab",
+      "why": "The map has no cluster whose signature is training a model. Anthropic, OpenAI, and Mistral are on the 12 Oct chart and on none of the five rankings. They are not placed.",
+      "companies": [
+        "Anthropic",
+        "OpenAI",
+        "Mistral"
+      ]
+    },
+    {
+      "id": "chart-only",
+      "name": "On the chart, not on the map",
+      "why": "Named on the 12 Oct chart. Not on the five rankings. No activity profile, so the two-tag rule does not attach them. A nearby word, such as developer platform or voice, is not a placement.",
+      "companies": [
+        "OpenEvidence",
+        "Cursor",
+        "Cognition",
+        "Replit",
+        "Perplexity",
+        "ElevenLabs",
+        "Sierra",
+        "Palantir",
+        "Mercer"
+      ]
+    },
+    {
+      "id": "capital-cycle",
+      "name": "A capital cycle",
+      "why": "The drawdown chart treated these as sectors because capital showed up. They are not clusters on the activity map.",
+      "companies": [
+        "Bird",
+        "Bowery Farming",
+        "Hopin",
+        "Veev",
+        "Zeus Living",
+        "Convoy",
+        "Byju's",
+        "Northvolt",
+        "FTX"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "2026-indexes",
+      "date": "2026-10-15",
+      "kind": "hot-to-work",
+      "file": null,
+      "title": "Five 2026 employer rankings, as published on the activity map",
+      "added": [
+        "Platforms, silicon and content systems",
+        "Money movement, risk and claims",
+        "Engineered hardware and defense systems",
+        "Advisory, assurance and systems integration",
+        "Destination entertainment and parks"
+      ],
+      "moved": [],
+      "unassigned": [],
+      "not_placed": [],
+      "drawdowns": [],
+      "note": "LinkedIn Top Companies, Glassdoor Best Places to Work, Newsweek's two workplace lists, and a growth list. The map has 11 clusters and 147 firms. This list keeps five: the ones a 12 Oct chart name sits next to. The other six stay on the map and are not repeated here."
+    },
+    {
+      "id": "2026-10-12-charts",
+      "date": "2026-10-12",
+      "kind": "charts",
+      "file": null,
+      "title": "Two charts read on 12 Oct 2026, reconciled to the map",
+      "added": [
+        "NVIDIA"
+      ],
+      "moved": [
+        "Work that already had a file",
+        "The model is the company",
+        "The machines it runs on",
+        "Defense and machines that move",
+        "A venue"
+      ],
+      "unassigned": [],
+      "not_placed": [
+        "CoreWeave",
+        "Groq",
+        "Baseten",
+        "Helsing",
+        "Saronic",
+        "Figure",
+        "SpaceX",
+        "Polymarket",
+        "Kalshi",
+        "Harvey",
+        "Legora",
+        "Runway"
+      ],
+      "drawdowns": [
+        "Bright Health",
+        "Miro",
+        "Cameo",
+        "Klarna",
+        "Airtable",
+        "Getir",
+        "Instacart",
+        "Checkout.com",
+        "Truepill",
+        "Brex",
+        "Chime",
+        "Gopuff",
+        "Discord",
+        "Plaid"
+      ],
+      "note": "Moved means a sector written from the charts alone and then retired, because it was not a cluster. Not placed means named on a cluster card only to say the map does not attach it. Mercer still has no product on the chart. The drawdowns are marked-down businesses, not sectors and not targets."
+    }
+  ]
+}

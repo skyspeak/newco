@@ -72,6 +72,21 @@ Sectors are assigned two ways and **never used to build the clusters**:
 
 Disagreement is a finding (the incumbent labelling error rate). Clustering is average-linkage on a blend of canonical tags, tag tokens, statement tokens, function mix, and delivery mode. Cluster names are assigned after the fact from tag lift.
 
+## Base list
+
+The Base tab on `out/orgmap.html` reads `data/base.json`. It keeps five sectors: the map clusters where a chart name meets a firm the map has already placed. The map itself still has 11 clusters. A fundraise list or a hot-companies screenshot does not invent a sixth sector.
+
+Four parts, in this order:
+
+1. Bias. The clusters are the sectors. Small businesses, solopreneurs, and shops that never raise are out. A tool or a job title is not a sector. AI is not a sector. One shared word is not a match.
+2. Sector drift. What the 2026 rankings called the work, and what the cluster shows it is. Chart names appear as not placed unless the map has already placed them.
+3. Skills. The cluster's staffed job families. Marked inferred. Not a salary, a headcount, or a job post.
+4. Non-sectors. Names on a list that are not clusters. A model lab, a capital cycle, and the chart names the map does not attach.
+
+The 12 Oct charts and the five 2026 rankings meet on Nvidia alone. The map keeps Nvidia in Platforms, silicon and content systems. The chart's grouping with CoreWeave, Groq, and Baseten is not a sector. The five sectors written from the charts alone are retired.
+
+Drop a new screenshot in `inbox/lists`. The next reading pass updates `data/base.json`, placing a name only when the map's two-tag rule already places it. Then `python3 pipeline/gen_page.py` rebuilds the page. The generator does not read the image. It prints any screenshot that no source has named yet. A week with no new image does not rewrite the prose.
+
 ## License of the data
 
 Seed rows come from publicly published 2026 employer rankings. Profiles were extracted from each firm's own about / 10-K / careers pages. Treat this as a research snapshot, not a commercial directory.

@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Activity Map — an organizational map built on what firms do</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; script-src '__SCRIPT_HASH__'; style-src 'unsafe-inline'; style-src-elem '__STYLE_HASH__'; style-src-attr 'unsafe-inline'">
 <style>
 :root{
   --ink:#0b1220; --ink2:#33415c; --ink3:#64748b; --line:#dbe2ea; --line2:#eef2f6;
@@ -185,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--ink3);fo
 
 <main class="wrap">
   <section class="pane on" id="p-overview"></section>
+  <section class="pane" id="p-base"></section>
   <section class="pane" id="p-clusters"></section>
   <section class="pane" id="p-twins"></section>
   <section class="pane" id="p-hidden"></section>
@@ -208,7 +207,26 @@ footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--ink3);fo
 const D = /*__DATA__*/;
 const S = D.stats;
 const PALETTE = ["#1a4fd6","#0f766e","#c0392b","#7c3aed","#b45309","#0369a1","#be185d","#365314","#9a3412","#1e3a5f","#0e7490"];
-const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeUrl(u){
+  const raw = String(u||"").trim();
+  if (!/^https?:\/\//i.test(raw)) return "";
+  try {
+    const x = new URL(raw);
+    if (x.protocol !== "https:" && x.protocol !== "http:") return "";
+    if (x.username || x.password) return "";
+    return x.href;
+  } catch (e) { return ""; }
+}
+function extLink(u){
+  const href = safeUrl(u);
+  if (!href) return "—";
+  return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(href)}</a>`;
+}
+function actLink(act, id, inner, cls){
+  const klass = cls ? ` class="${esc(cls)}"` : "";
+  return `<a href="#detail"${klass} data-act="${esc(act)}" data-id="${esc(id)}">${inner}</a>`;
+}
 const byslug = {}; D.companies.forEach(c=>byslug[c.s]=c);
 const cname = id => (D.clusters.find(c=>c.id===id)||{}).name || ("Cluster "+id);
 const ccol = id => { const i = D.clusters.findIndex(c=>c.id===id); return PALETTE[(i<0?0:i)%PALETTE.length]; };
@@ -229,7 +247,7 @@ document.getElementById("strip").innerHTML = [
   [S.software_staffing_firms_20pct, "staff ≥20% software"],
 ].map(m=>`<div class="met${m[2]?' hl':''}"><div class="v">${esc(m[0])}</div><div class="k">${esc(m[1])}</div></div>`).join("");
 
-const TABS = [["overview","Map"],["clusters","Clusters"],["twins","Twins"],
+const TABS = [["overview","Map"],["base","Base"],["clusters","Clusters"],["twins","Twins"],
   ["hidden","Hidden employers"],["mismatch","Label mismatch"],["offindex","Off-index"],
   ["newcos","Newcos"],["unbundle","Unbundle"],["ladders","Ladders"],["firms","Firm lookup"],["method","Method"]];
 document.getElementById("tabs").innerHTML = TABS.map((t,i)=>
@@ -334,6 +352,84 @@ document.getElementById("p-overview").querySelectorAll("[data-go]").forEach(el=>
   el.onclick=()=>document.querySelector(`[data-t="${el.dataset.go}"]`).click();
 });
 
+const KIND = {charts:"Two charts", fundraise:"Fundraise", "hot-to-work":"Hot companies"};
+function renderBase(){
+  const B = D.base;
+  if(!B) return `<h2>Base</h2><p class="lede">No base dataset on this build.</p>`;
+  const byId = {};
+  (B.sector_drift||[]).forEach(s=>{ byId[s.id]=s; });
+  const bias = B.bias||{};
+  const pending = B.pending||[];
+  const wait = pending.length
+    ? `<div class="note warn"><b>${pending.length} list${pending.length===1?"":"s"} waiting.</b> ${pending.map(esc).join(", ")}. The reading below does not include them yet.</div>`
+    : `<div class="note"><b>No list is waiting.</b> Drop a fundraise or hot-companies screenshot in <span class="mono">inbox/lists</span>. This page rebuilds from the dataset. It does not read the image.</div>`;
+  return `
+<h2>Base</h2>
+<p class="lede">${esc(B.reading||"")}</p>
+${wait}
+<div class="note warn">
+  <b>Bias.</b> ${esc(bias.include||"")}
+  Out: ${(bias.exclude||[]).map(esc).join(", ")}.
+  ${(bias.clarifications||[]).map(c=>esc(c)).join(" ")}
+</div>
+${(B.reconciled||[]).length?`<h3>Where the lists disagreed</h3>
+${B.reconciled.map(r=>`<div class="card" style="margin-bottom:12px">
+  <h4>${esc(r.name)}</h4>
+  <p style="margin:8px 0 4px;font-size:13.5px"><b>Chart.</b> ${esc(r.chart)}</p>
+  <p style="margin:0 0 4px;font-size:13.5px"><b>Map.</b> ${esc(r.map)}</p>
+  <p style="margin:0;font-size:13.5px"><b>Reading.</b> ${esc(r.reading)}</p>
+</div>`).join("")}`:""}
+<h3>Sector drift</h3>
+<p class="hint">Each sector is a cluster on the activity map. Was is the ranking's label. Becoming is the work. Green names are on the map. A chart name is listed under a card only when it is not placed there.</p>
+<div class="grid g2">
+${(B.sector_drift||[]).map(s=>`<div class="card">
+  <div class="sub">cluster ${s.map_cluster!=null?esc(s.map_cluster):""} · ${esc(s.on_index||0)} on the indexes</div>
+  <h4>${esc(s.name)}</h4>
+  <p style="margin:8px 0 4px;font-size:13.5px"><b>Was.</b> ${esc(s.was)}</p>
+  <p style="margin:0 0 8px;font-size:13.5px"><b>Becoming.</b> ${esc(s.becoming)}</p>
+  <div>${(s.companies||[]).map(n=>`<span class="pill g">${esc(n)}</span>`).join("")}</div>
+  ${s.examples?'<p class="hint" style="margin-top:6px">Examples from the ranking, not a shortlist.</p>':""}
+  ${(s.not_placed||[]).length?`<p class="hint" style="margin-top:8px">On the 12 Oct charts, not placed: ${s.not_placed.map(esc).join(", ")}.</p>`:""}
+  ${s.note?`<p class="hint" style="margin-top:8px">${esc(s.note)}</p>`:""}
+</div>`).join("")}
+</div>
+<h3>Skills</h3>
+<p class="hint">What that sector needs. Inferred means the list did not state a job.</p>
+<div class="scroll"><table>
+<thead><tr><th>Sector</th><th>Skill</th><th></th></tr></thead>
+<tbody>
+${(B.skills||[]).map(sk=>`<tr>
+  <td>${esc((byId[sk.sector]||{}).name||sk.sector)}</td>
+  <td>${esc(sk.skill)}</td>
+  <td>${sk.inferred?'<span class="pill a">inferred</span>':""}</td>
+</tr>`).join("")}
+</tbody></table></div>
+<h3>Non-sectors</h3>
+<p class="hint">Names that show up on the lists and are not sectors.</p>
+<div class="grid g3">
+${(B.non_sectors||[]).map(ns=>`<div class="card">
+  <h4>${esc(ns.name)}</h4>
+  <p style="font-size:13.5px;color:var(--ink2);margin:8px 0">${esc(ns.why)}</p>
+  <div>${(ns.companies||[]).map(n=>`<span class="pill n">${esc(n)}</span>`).join("")}</div>
+</div>`).join("")}
+</div>
+<h3>Sources</h3>
+<p class="hint">Each list that has been read. Added is placed in a sector. Moved is a later correction. Unassigned is on the list and not given a sector.</p>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Kind</th><th>What the list did</th></tr></thead>
+<tbody>
+${(B.sources||[]).map(s=>`<tr>
+  <td class="mono">${esc(s.date)}</td>
+  <td>${esc(KIND[s.kind]||s.kind||"")}</td>
+  <td><b>${esc(s.title||s.id)}</b>
+    <div class="hint" style="margin-top:4px">Added ${(s.added||[]).length}. Moved ${(s.moved||[]).length}. Not placed: ${esc((s.not_placed||[]).join(", ")||"none")}. Unassigned: ${esc((s.unassigned||[]).join(", ")||"none")}. Drawdowns, not a sector: ${esc((s.drawdowns||[]).join(", ")||"none")}.</div>
+    ${s.note?`<div style="margin-top:4px">${esc(s.note)}</div>`:""}
+  </td>
+</tr>`).join("")}
+</tbody></table></div>`;
+}
+document.getElementById("p-base").innerHTML = renderBase();
+
 const maxSize = Math.max(...D.clusters.map(c=>c.size),1);
 const maxLab = Math.max(...D.clusters.map(c=>c.nlabels),1);
 document.getElementById("p-clusters").innerHTML = `
@@ -360,7 +456,7 @@ ${D.clusters.map(c=>`<div class="hbar">
   <div class="sub">cluster ${c.id} · cohesion ${c.sim}</div>
   <div style="margin-bottom:10px">${pills(c.sig.slice(0,6))}</div>
   <div style="font-size:12px;color:var(--ink2);line-height:1.7">
-    ${c.members.slice(0,14).map(s=>`<a href="#" onclick="showFirm('${s}');return false">${esc((byslug[s]||{}).n||s)}</a>`).join(" · ")}
+    ${c.members.slice(0,14).map(s=>actLink("firm", s, esc((byslug[s]||{}).n||s))).join(" · ")}
     ${c.members.length>14?` · <span class="mono">${c.members.length-14} more</span>`:""}
   </div>
   ${(c.off&&c.off.length)?`<div class="hint" style="margin-top:8px">off-index · ${c.off.slice(0,8).map(n=>esc(n)).join(" · ")}${c.off.length>8?` · +${c.off.length-8}`:""}</div>`:""}
@@ -384,7 +480,7 @@ document.getElementById("p-hidden").innerHTML = `
 <h2>Hidden employers</h2>
 <p class="lede">Name or label describes one business; staffing and capabilities describe another. Click a bar for the firm.</p>
 ${D.hidden.map(h=>`<div class="hbar">
-  <div class="lab"><a href="#" onclick="showFirm('${h.slug}');return false">${esc(h.company)}</a></div>
+  <div class="lab">${actLink("firm", h.slug, esc(h.company))}</div>
   <div class="track"><i class="r" style="width:${((h.hidden_score||0)/maxHid*100).toFixed(1)}%;background:var(--sig)"></i></div>
   <div class="n">${h.hidden_score}</div>
 </div>`).join("")}`;
@@ -405,7 +501,7 @@ ${flows.map(f=>`<div class="flow">
 <h3>The register</h3>
 <div class="scroll"><table><thead><tr><th>Firm</th><th>Filed as</th><th>Activity says</th><th>Evidence</th></tr></thead><tbody>
 ${D.mismatch.map(x=>`<tr>
-<td><a href="#" onclick="showFirm('${x.slug}');return false"><b>${esc(x.company)}</b></a></td>
+<td>${actLink("firm", x.slug, `<b>${esc(x.company)}</b>`)}</td>
 <td><span class="pill r">${esc(x.sector_claimed)}</span></td>
 <td><span class="pill g">${esc(x.sector_actual)}</span></td>
 <td>${pills((x.evidence_tags||[]).slice(0,4),'n')}</td></tr>`).join("")}
@@ -434,7 +530,7 @@ function renderX(q){
   const rows=D.expansion.filter(r=>!q||
     (r.n+" "+(r.t||[]).join(" ")+" "+(r.ev||"")+" "+(r.why||"")).toLowerCase().includes(q));
   document.getElementById("xbody").innerHTML = rows.map(r=>`<tr>
-    <td><a href="#" onclick="showOff('${r.s}');return false"><b>${esc(r.n)}</b></a>${r.d?`<div style="font-size:11px;color:var(--ink3)" class="mono">${esc(r.d)}</div>`:''}</td>
+    <td>${actLink("off", r.s, `<b>${esc(r.n)}</b>`)}${r.d?`<div style="font-size:11px;color:var(--ink3)" class="mono">${esc(r.d)}</div>`:''}</td>
     <td style="font-size:11.5px;color:var(--ink3)">${esc(cname(r.c))}</td>
     <td>${pills((r.t||[]).slice(0,4))}</td></tr>`).join("")
     || `<tr><td colspan="3" style="color:var(--ink3)">No match.</td></tr>`;
@@ -450,7 +546,7 @@ document.getElementById("p-newcos").innerHTML = `
 <tbody>${(D.newcos||[]).map(n=>{
   const top=(n.nb||[])[0];
   return `<tr>
-    <td><a href="#" onclick="showNewco('${esc(n.s)}');return false"><b>${esc(n.n)}</b></a>
+    <td>${actLink("new", n.s, `<b>${esc(n.n)}</b>`)}
       <div class="mono" style="font-size:11px;color:var(--ink3)">${esc(n.bt||"")} · ${esc(n.yr||"")}</div></td>
     <td><span class="pill a">${esc(n.yc||"—")}</span></td>
     <td>${top?`<span class="pill ${top.kind==='line'?'a':(top.kind==='off'?'n':'g')}">${esc(top.name)}</span>`:"—"}</td>
@@ -548,7 +644,7 @@ function renderF(q){
   const rows=D.companies.filter(c=>!q||
     (c.n+" "+c.t.join(" ")+" "+c.f.map(x=>x[0]).join(" ")+" "+(c.lab||[]).join(" ")+" "+c.sec).toLowerCase().includes(q));
   document.getElementById("fbody").innerHTML = rows.map(c=>`<tr>
-    <td><a href="#" onclick="showFirm('${c.s}');return false"><b>${esc(c.n)}</b></a>
+    <td>${actLink("firm", c.s, `<b>${esc(c.n)}</b>`)}
       ${c.mm?'<span class="pill r" title="filed under a sector its activity contradicts">mislabeled</span>':''}
       <div style="font-size:11px;color:var(--ink3)">${esc((c.lab||[]).join(" · "))}</div></td>
     <td style="font-size:12px;color:var(--ink3)">${esc(cname(c.c))}</td>
@@ -561,7 +657,7 @@ renderF(); document.getElementById("qf").oninput = e=>renderF(e.target.value);
 function showFirm(slug){
   const c = byslug[slug]; if(!c) return;
   document.getElementById("detailBox").innerHTML = `
-    <button class="x" onclick="document.getElementById('detail').classList.remove('on')">×</button>
+    <button class="x" type="button" data-act="close">×</button>
     <h2 style="margin-bottom:2px">${esc(c.n)}</h2>
     <div class="sub mono" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">
       ${esc(c.d||"")} · ${esc(cname(c.c))}</div>
@@ -580,7 +676,7 @@ function showFirm(slug){
     <ul class="acts">${(c.st||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
     ${c.g?`<div class="note"><b>Name vs reality.</b> ${esc(c.g)}</div>`:''}
     <h3>Nearest by activity</h3>
-    <div>${(c.nb||[]).map(nb=>`<a href="#" class="pill" onclick="showFirm('${nb.s}');return false">${esc(nb.n)} · ${nb.v}</a>`).join("")}</div>
+    <div>${(c.nb||[]).map(nb=>actLink("firm", nb.s, `${esc(nb.n)} · ${esc(nb.v)}`, "pill")).join(" ")}</div>
     <div style="margin-top:16px;font-size:11.5px;color:var(--ink3)" class="mono">
       extraction confidence ${c.cf==null?'—':c.cf} · ${c.src} source(s) recorded</div>`;
   document.getElementById("detail").classList.add("on");
@@ -588,13 +684,13 @@ function showFirm(slug){
 function showOff(id){
   const r = (D.expansion||[]).find(x=>x.s===id); if(!r) return;
   document.getElementById("detailBox").innerHTML = `
-    <button class="x" onclick="document.getElementById('detail').classList.remove('on')">×</button>
+    <button class="x" type="button" data-act="close">×</button>
     <h2 style="margin-bottom:2px">${esc(r.n)}</h2>
     <div class="sub mono" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">
       ${esc(r.d||"")} · ${esc(cname(r.c))} · off-index</div>
     <dl class="kv">
       <dt>Capabilities</dt><dd>${pills(r.t)||"—"}</dd>
-      <dt>Source</dt><dd><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u||"—")}</a></dd>
+      <dt>Source</dt><dd>${extLink(r.u)}</dd>
       <dt>Confidence</dt><dd class="mono">${r.cf==null?"—":r.cf}</dd>
     </dl>
     <h3>What it does</h3>
@@ -606,7 +702,7 @@ function showNewco(id){
   const r = (D.newcos||[]).find(x=>x.s===id); if(!r) return;
   const top=(r.nb||[])[0];
   document.getElementById("detailBox").innerHTML = `
-    <button class="x" onclick="document.getElementById('detail').classList.remove('on')">×</button>
+    <button class="x" type="button" data-act="close">×</button>
     <h2 style="margin-bottom:2px">${esc(r.n)}</h2>
     <div class="sub mono" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">
       ${esc(r.d||r.bt||"")} · founded ${esc(r.yr||"—")} · ${esc(cname(r.c))}</div>
@@ -614,7 +710,7 @@ function showNewco(id){
       <dt>YC / batch label</dt><dd><span class="pill a">${esc(r.yc||"—")}</span></dd>
       <dt>Activity says</dt><dd><span class="pill g">${esc(cname(r.c))}</span></dd>
       <dt>Capabilities</dt><dd>${pills(r.t)||"—"}</dd>
-      <dt>Source</dt><dd><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u||"—")}</a></dd>
+      <dt>Source</dt><dd>${extLink(r.u)}</dd>
     </dl>
     <h3>What it does</h3>
     <p style="color:var(--ink2);font-size:14px">${esc(r.ev)}</p>
@@ -626,6 +722,18 @@ function showNewco(id){
 }
 document.getElementById("detail").onclick = e=>{
   if(e.target.id==="detail") e.currentTarget.classList.remove("on"); };
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const act = t.getAttribute("data-act");
+  const id = t.getAttribute("data-id");
+  if (act === "close") { document.getElementById("detail").classList.remove("on"); return; }
+  if (act !== "firm" && act !== "off" && act !== "new") return;
+  e.preventDefault();
+  if (act === "firm") showFirm(id);
+  else if (act === "off") showOff(id);
+  else showNewco(id);
+});
 document.addEventListener("keydown", e=>{
   if(e.key==="Escape") document.getElementById("detail").classList.remove("on"); });
 
@@ -659,6 +767,7 @@ Names are written after inspecting over-represented capabilities; they are label
 <p><b>Newcos are a 2025–26 incorporation cohort, not a census of Delaware filings.</b> ${S.n_newcos||0} firms from YC W26 (and a couple of 2024 peers in the same batch) were tagged in the map vocabulary and scored against line-of-work nodes, then against tickers if no line qualified. A neighbor needs two shared canonical tags. YC industry strings are not edges. Inactive listings and redirected pages were left off. No founder names.</p>
 <p><b>Unbundle runs before the bridge.</b> A firm with two or more tagged segments is exploded; leftover parent tags are not inherited. That file is <code>out/lines.json</code>. One shared tag is dropped so a robotics hand is not glued to Walmart International because both lists contain fulfillment-network.</p>
 <p><b>Sector buckets are a test instrument, not ground truth.</b> The mismatch rate measures disagreement between two imperfect readings.</p>
+<p><b>The Base tab keeps five of these clusters.</b> The five are where a chart name meets a firm the map has already placed. Fundraise lists and hot-companies screenshots in <code>inbox/lists</code> update <code>data/base.json</code> only by the same rule: two shared capability tags, or the name stays unplaced. The page renders that file and does not read the image. Skills marked inferred are the cluster's staffed families, not a job post. A week with no new image leaves the prose alone.</p>
 <p><b>Function mix is an estimate.</b> Job-family weights were read from careers-page composition, not headcount. Treat them as ordinal.</p>
 <p><b>Source quality varies.</b> Mean extraction confidence ${S.mean_extraction_confidence}. Built ${esc(D.stats.generated||"2026")}.</p>
 </div>`;

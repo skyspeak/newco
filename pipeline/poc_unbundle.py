@@ -224,8 +224,8 @@ def main():
         map_path.write_text(json.dumps(m, indent=1), encoding="utf-8")
 
     tpl = (ROOT / "pipeline" / "poc_template.html").read_text(encoding="utf-8")
-    html = tpl.replace("/*__DATA__*/", json.dumps(payload, separators=(",", ":")))
-    (OUT / "poc_unbundle.html").write_text(html, encoding="utf-8")
+    from htmlsafe import finish_page
+    (OUT / "poc_unbundle.html").write_text(finish_page(tpl, payload), encoding="utf-8")
 
     print(f"firms                 : {stats['n_firms']}")
     print(f"line-of-work nodes    : {stats['n_line_nodes']}")

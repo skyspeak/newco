@@ -304,8 +304,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "poc_bridge.json").write_text(json.dumps(payload, indent=1), encoding="utf-8")
     tpl = (ROOT / "pipeline" / "bridge_template.html").read_text(encoding="utf-8")
-    html = tpl.replace("/*__DATA__*/", json.dumps(payload, separators=(",", ":")))
-    (OUT / "poc_bridge.html").write_text(html, encoding="utf-8")
+    from htmlsafe import finish_page
+    (OUT / "poc_bridge.html").write_text(finish_page(tpl, payload), encoding="utf-8")
 
     print(f"newcos kept          : {len(kept)}")
     print(f"incumbent unit       : {stats['incumbent_unit']} ({len(line_nodes)} line nodes)")
