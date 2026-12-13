@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lists — four lists, ranked by what firms do</title>
+<meta name="description" content="Four annual lists from the Activity Map: Under Two, Re-Filed, Hidden Software Shops and The Switch List. Placement is not for sale.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; script-src '__SCRIPT_HASH__'; style-src 'unsafe-inline'; style-src-elem '__STYLE_HASH__'; style-src-attr 'unsafe-inline'">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#33415c; --ink3:#64748b; --line:#dbe2ea; --line2:#eef2f6;
+  --bg:#ffffff; --panel:#f7f9fc; --blue:#1a4fd6; --blue-l:#e8eeff; --sig:#c0392b;
+  --sig-l:#fdecea; --ok:#0f766e; --ok-l:#e6f4f1; --amber:#b45309; --amber-l:#fdf3e3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+a{color:var(--blue)}
+header.mast{border-bottom:2px solid var(--ink)}
+.mast .wrap{padding-top:30px;padding-bottom:22px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);font-weight:600;display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span{color:var(--ink3)}
+.eyebrow .flag{color:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 0;
+  font-weight:700;max-width:18ch}
+.dek{margin:12px 0 0;font-size:16px;color:var(--ink2);max-width:64ch}
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.jump a{padding:13px 14px;font-size:13px;font-weight:500;color:var(--ink3);
+  text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+nav.jump a:hover{color:var(--ink);border-bottom-color:var(--line)}
+nav.jump a.map{margin-left:auto;color:var(--blue)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border-top:1px solid var(--line);background:var(--panel)}
+.met{padding:15px 18px;border-right:1px solid var(--line)}
+.met:last-child{border-right:0}
+.met .v{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.met .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-top:3px}
+.met.hl .v{color:var(--sig)}
+.rule{margin:28px 0 0;border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;
+  display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.rule .seal{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;border:1.5px solid var(--sig);color:var(--sig);border-radius:4px;
+  padding:6px 9px;font-weight:600;grid-row:span 2}
+.rule h2{margin:0;font-size:18px}
+.rule p{margin:0;color:var(--ink2);font-size:14px;max-width:80ch}
+section.list,section.block{scroll-margin-top:52px}
+section.list{padding:44px 0 8px;border-bottom:1px solid var(--line)}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3)}
+.lname{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.025em;margin:6px 0 4px;line-height:1.05}
+.lname .n{font-family:'IBM Plex Mono',monospace;color:var(--sig);font-size:.7em;margin-left:8px;
+  vertical-align:.18em}
+.hook{font-size:18px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;max-width:44ch}
+.explain{color:var(--ink2);font-size:14.5px;margin:0 0 12px;max-width:68ch}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13px;margin:14px 0 0}
+.meta dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);padding-top:2px}
+.meta dd{margin:0;color:var(--ink2)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;margin:0 5px 5px 0;background:#fff;color:var(--ink2)}
+/* the card an honoree posts */
+.pcard{border:1.5px solid var(--ink);border-radius:8px;padding:16px 16px 14px;background:#fff;
+  box-shadow:6px 6px 0 var(--ink);position:relative}
+.pcard .top{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.pcard .top b{color:var(--sig)}
+.pcard .firm{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.1}
+.pcard .was{font-size:12.5px;color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--sig)}
+.pcard .is{font-size:14px;font-weight:600;margin:4px 0 10px}
+.pcard .tags{margin-top:8px}
+.pcard .foot{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:.06em}
+.pcard-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:0 0 8px}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+  padding:2px 7px;border-radius:3px;background:var(--blue-l);color:var(--blue);
+  margin:2px 3px 2px 0;white-space:nowrap;font-weight:500}
+.pill.g{background:var(--ok-l);color:var(--ok)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.n{background:#f1f5f9;color:var(--ink2)}
+.tbl{margin:24px 0 0;border:1px solid var(--line);border-radius:5px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);
+  font-weight:600;padding:9px 11px;border-bottom:1.5px solid var(--ink);white-space:nowrap;background:#fff}
+td{padding:10px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.rk{font-family:'IBM Plex Mono',monospace;color:var(--ink3);width:34px}
+td.firm{font-weight:600;white-space:nowrap}
+td.sm{color:var(--ink2);font-size:13px;max-width:52ch}
+td.lab,td .lab{color:var(--ink3);font-size:12.5px}
+td.pair{min-width:150px;max-width:230px}
+.bar{height:7px;background:var(--line2);border-radius:4px;width:120px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+tr.more{display:none}
+.tbl.open tr.more{display:table-row}
+.morebtn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--panel);
+  padding:10px;font:inherit;font-size:13px;color:var(--blue);cursor:pointer;font-weight:500}
+.tbl.open .morebtn{display:none}
+h2.sec{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink2);max-width:70ch;margin:0 0 20px;font-size:14.5px}
+section.block{padding:48px 0 12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.buyer{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff}
+.buyer h3{margin:0 0 8px;font-size:15px}
+.buyer .row{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.buyer .row b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--ink3);font-weight:600;margin-bottom:2px}
+.buyer .row.never b{color:var(--sig)}
+.cal{border-left:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.cal li{position:relative;padding:0 0 18px 22px;display:grid;grid-template-columns:190px 210px 1fr;gap:12px}
+.cal li:before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;
+  border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.cal .d{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--blue);font-weight:600}
+.cal .w{font-weight:600}
+.cal .y{color:var(--ink2);font-size:13.5px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:8px 0 0}
+.cta .box{border:1.5px solid var(--ink);border-radius:6px;padding:18px}
+.cta h3{margin:0 0 6px;font-size:16px}
+.cta p{margin:0 0 12px;font-size:13.5px;color:var(--ink2)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;
+  padding:9px 14px;font-size:13px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.soon{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber)}
+footer{border-top:2px solid var(--ink);margin-top:56px;padding:22px 0 40px;font-size:12.5px;color:var(--ink3)}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .lhead{grid-template-columns:1fr}
+  .cal li{grid-template-columns:1fr;gap:2px}
+  .meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p class="dek" id="dek"></p>
+  </div>
+  <div class="strip" id="strip"></div>
+</header>
+<nav class="jump"><div class="wrap" id="jump"></div></nav>
+<main class="wrap">
+  <div class="rule" id="rule"></div>
+  <div id="lists"></div>
+  <section class="block" id="who-pays">
+    <h2 class="sec">Who pays, and what they never get</h2>
+    <p class="lede">The lists are free to read. The money comes from the people the lists are about, and each of them buys distribution or data, not a position.</p>
+    <div class="grid4" id="buyers"></div>
+  </section>
+  <section class="block" id="calendar">
+    <h2 class="sec">The year</h2>
+    <p class="lede">Each list publishes when its reader is already looking.</p>
+    <ol class="cal" id="cal"></ol>
+  </section>
+  <section class="block" id="take-part">
+    <h2 class="sec">Take part</h2>
+    <div class="cta" id="cta"></div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+const D = /*__DATA__*/;
+const E = D.ed, S = D.stats;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeUrl(u){
+  const raw = String(u||"").trim();
+  if (!/^https:\/\//i.test(raw)) return "";
+  try { const x = new URL(raw); return (x.username||x.password) ? "" : x.href; } catch (e) { return ""; }
+}
+const pills = (a,cls) => (a||[]).map(t=>`<span class="pill ${cls||''}">${esc(t)}</span>`).join("");
+const pct = v => Math.round((v||0)*100)+"%";
+const nice = s => String(s||"").replace(/-/g," ");
+const LIMIT = 8;
+
+document.getElementById("eyebrow").innerHTML =
+  `${esc(E.masthead.eyebrow)} <span>${esc(E.edition)} edition</span>` +
+  (E.status==="preview" ? ` <span class="flag">preview · as of ${esc(E.asof)}</span>` : "");
+document.getElementById("title").textContent = E.masthead.title;
+document.getElementById("dek").textContent = E.masthead.dek;
+document.getElementById("strip").innerHTML = [
+  [S.firms, "firms on the map"], [S.indexes, "rankings re-read"],
+  [S.mismatch, "index labels contradicted", 1], [S.newcos, "firms under two"],
+  [E.lists.length, "lists a year"], ["0", "placements sold"],
+].map(m=>`<div class="met${m[2]?' hl':''}"><div class="v">${esc(m[0])}</div><div class="k">${esc(m[1])}</div></div>`).join("");
+document.getElementById("jump").innerHTML =
+  E.lists.map(l=>`<a href="#${esc(l.id)}">${esc(l.name)}</a>`).join("") +
+  `<a href="#who-pays">Who pays</a><a href="#calendar">The year</a><a href="#take-part">Take part</a>` +
+  `<a class="map" href="./">The map →</a>`;
+document.getElementById("rule").innerHTML =
+  `<div class="seal">No pay<br>to place</div><h2>${esc(E.rule.title)}</h2><p>${esc(E.rule.body)}</p>`;
+
+function card(list, r){
+  const head = `<div class="top"><span>${esc(E.masthead.eyebrow)} · ${esc(E.edition)}</span><b>${esc(list.name)}</b></div>`;
+  const foot = `<div class="foot">placed by two shared capability tags · sources public</div>`;
+  if (list.id==="under-two") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.yc)}</div>` +
+    `<div class="is">Coming for: ${esc(r.desk||"no desk yet")}</div><div class="tags">${pills(r.shared,'a')}</div>` + foot;
+  if (list.id==="refiled") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.lab)}</div>` +
+    `<div class="is">Does: ${esc(nice(r.is))}</div><div class="tags">${pills(r.t,'g')}</div>` + foot;
+  if (list.id==="hidden-software") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.lab)}</div>` +
+    `<div class="is">${pct(r.sh)} of staffed families are software engineering</div>` + foot;
+  return head +
+    `<div class="firm">${esc(r.a)} → ${esc(r.b)}</div><div class="was">${esc(r.al)} → ${esc(r.bl)}</div>` +
+    `<div class="is">Same operations, ${pct(r.v)} match</div><div class="tags">${pills(r.cap.length?r.cap:r.fam,'a')}</div>` + foot;
+}
+
+const COLS = {
+  "under-two": [["Firm"],["YC calls it"],["Map places it on"],["The bridge"]],
+  "refiled": [["Firm"],["Index says"],["The work"],["The gap"]],
+  "hidden-software": [["Firm"],["Index label"],["Software share"],["Work the label hides"]],
+  "switch": [["From"],["To"],["Shared operations"],["Match"]],
+};
+function row(list, r){
+  if (list.id==="under-two") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.yc)}</td>` +
+    `<td><b>${esc(r.desk||"—")}</b><br>${pills(r.shared,'a')}</td><td class="sm">${esc(r.br)}</td>`;
+  if (list.id==="refiled") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.lab)}</td>` +
+    `<td><b>${esc(nice(r.is))}</b><br>${pills(r.t,'g')}</td><td class="sm">${esc(r.gap)}</td>`;
+  if (list.id==="hidden-software") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.lab)}</td>` +
+    `<td class="mono">${pct(r.sh)}<div class="bar"><i style="width:${Math.min(100,Math.round(r.sh*100/0.7))}%"></i></div></td><td>${pills(r.t,'n')}</td>`;
+  return `<td class="pair"><b>${esc(r.a)}</b><br><span class="lab">${esc(r.al)}</span></td>` +
+    `<td class="pair"><b>${esc(r.b)}</b><br><span class="lab">${esc(r.bl)}</span></td>` +
+    `<td>${pills(r.cap,'a')}${pills(r.fam,'n')}</td><td class="mono">${pct(r.v)}</td>`;
+}
+
+document.getElementById("lists").innerHTML = E.lists.map(l => {
+  const rows = l.rows.map((r,i)=>`<tr class="${i>=LIMIT?'more':''}"><td class="rk">${String(i+1).padStart(2,"0")}</td>${row(l,r)}</tr>`).join("");
+  const more = l.rows.length > LIMIT ? `<button class="morebtn" data-more="${esc(l.id)}">Show all ${l.rows.length}</button>` : "";
+  return `<section class="list" id="${esc(l.id)}">
+    <div class="lhead">
+      <div>
+        <div class="kicker">${esc(l.kicker)}</div>
+        <h2 class="lname">${esc(l.name)}<span class="n">${l.rows.length}</span></h2>
+        <p class="hook">${esc(l.hook)}</p>
+        <p class="explain">${esc(l.explain)}</p>
+        <dl class="meta">
+          <dt>Who reads it</dt><dd>${esc(l.reader)}</dd>
+          <dt>How it pays</dt><dd>${l.money.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</dd>
+        </dl>
+      </div>
+      <div><p class="pcard-label">The card a firm on this list posts</p><div class="pcard">${card(l, l.rows[l.feature_row||0])}</div></div>
+    </div>
+    <div class="tbl" id="t-${esc(l.id)}"><table>
+      <thead><tr><th></th>${COLS[l.id].map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead>
+      <tbody>${rows}</tbody></table>${more}</div>
+  </section>`;
+}).join("");
+document.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () =>
+  document.getElementById("t-"+b.dataset.more).classList.add("open")));
+
+document.getElementById("buyers").innerHTML = E.buyers.map(b=>`<div class="buyer"><h3>${esc(b.who)}</h3>
+  <p class="row"><b>Wants</b>${esc(b.want)}</p><p class="row"><b>Buys</b>${esc(b.get)}</p>
+  <p class="row never"><b>Never gets</b>${esc(b.never)}</p></div>`).join("");
+document.getElementById("cal").innerHTML = E.calendar.map(c=>
+  `<li><span class="d">${esc(c[0])}</span><span class="w">${esc(c[1])}</span><span class="y">${esc(c[2])}</span></li>`).join("");
+
+const link = (u, text, ghost) => { const h = safeUrl(u);
+  return h ? `<a class="btn${ghost?' ghost':''}" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+           : `<span class="soon">Opens with the ${esc(E.edition)} edition</span>`; };
+document.getElementById("cta").innerHTML = [
+  ["Nominate a firm", "Send the firm's domain and the public pages that say what it does. If the map can place it, it goes on. If it can't, you'll see why.", link(E.nominate_url, "Nominate")],
+  ["Correct a placement", "Every gap sentence and tag traces to a source. Send a better one and the map is re-run. Free, always.", link(E.correct_url, "Send a correction", 1)],
+  ["Employers, sponsors, desks", "Activity Verified profiles, badge licences, presenting slots and Desk Watch. Rates on request.", link(E.contact_url, "Talk to us")],
+].map(c=>`<div class="box"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${c[2]}</div>`).join("");
+document.getElementById("foot").innerHTML =
+  `Every name here is placed by <a href="./">the Activity Map</a> (data ${esc(S.generated)}). Firm-level only: no people are ranked, named or profiled. ` +
+  `Seeded from ${esc(S.indexes)} public 2026 employer rankings; activity evidence from each firm's own pages.`;
+if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView({behavior:"instant"}); }
+</script>
+</body>
+</html>

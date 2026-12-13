@@ -31,6 +31,7 @@ jobs:
           mkdir -p _site
           cp out/orgmap.html _site/index.html
           cp out/poc_bridge.html out/poc_unbundle.html _site/
+          cp out/lists.html _site/lists.html
       - name: Upload orgmap
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,123 @@
+{
+  "edition": "2027",
+  "asof": "2026-12-13",
+  "status": "preview",
+  "contact_url": "",
+  "nominate_url": "https://github.com/skyspeak/newco/issues/new?title=Nomination%3A%20&body=Firm%3A%0ADomain%3A%0APublic%20source%20URLs%20(about%20page%2C%2010-K%2C%20careers)%3A%0A",
+  "correct_url": "https://github.com/skyspeak/newco/issues/new?title=Correction%3A%20&body=Firm%3A%0AWhat%20the%20map%20gets%20wrong%3A%0APublic%20source%20URLs%3A%0A",
+  "masthead": {
+    "eyebrow": "The Lists",
+    "title": "Four lists, ranked by what firms do",
+    "dek": "Every best-places list files an employer by its industry label. The map contradicts {mismatch_pct} of those labels. These four lists are the same map, read for the people choosing where to work, the firms being chosen, and the incumbents whose work is being taken."
+  },
+  "rule": {
+    "title": "Placement is not for sale",
+    "body": "A firm joins a list only when the map places it: two shared capability tags, each traced to a public source someone read. Sponsors, badge licensees and Desk Watch subscribers get distribution and data. None of them can add, move or remove a name. A firm can ask for a correction, with sources, for free."
+  },
+  "lists": [
+    {
+      "id": "under-two",
+      "kicker": "List 01 · publishes after spring Demo Day",
+      "name": "Under Two",
+      "hook": "Other lists rank the founders. This one names the desk each new firm is coming for.",
+      "explain": "Firms incorporated in 2025 or 2026, each placed on the incumbent line of work it shares two capability tags with. The YC industry label is shown next to the placement. The two disagree for {drift} of the {n_newcos}.",
+      "reader": "People deciding whether to join a two-year-old firm, and the incumbents on the other side of the desk.",
+      "money": [
+        "Presenting sponsor (one a year)",
+        "Desk Watch subscription for incumbents",
+        "Honoree kit: badge licence and placement card"
+      ],
+      "feature": "Martini"
+    },
+    {
+      "id": "refiled",
+      "kicker": "List 02 · within 72 hours of each ranking",
+      "name": "Re-Filed",
+      "hook": "The best places to work, filed by what they do.",
+      "explain": "Each time a best-places ranking publishes, the map re-files its firms by activity evidence. These are the firms where the index label and the work disagree, with the gap in one sentence.",
+      "reader": "Job seekers who searched the wrong industry, and employers whose label sends them the wrong applicants.",
+      "money": [
+        "Free correction with sources",
+        "Activity Verified profile and badge",
+        "Rapid-response press note per ranking"
+      ],
+      "feature": "Amazon"
+    },
+    {
+      "id": "hidden-software",
+      "kicker": "List 03 · publishes for autumn new-grad hiring",
+      "name": "Hidden Software Shops",
+      "hook": "Engineering jobs at firms nobody files under tech.",
+      "explain": "Employers whose staffed job families are at least 20% software engineering while every index calls them something else: banks, insurers, carmakers, a government contractor.",
+      "reader": "Engineers who want the work without the tech-sector layoff cycle, and the career centres advising them.",
+      "money": [
+        "Sponsored employer slots, marked as sponsored",
+        "Campus licence for career centres",
+        "Recruiter seats on the firm lookup"
+      ],
+      "feature": "Bank of America"
+    },
+    {
+      "id": "switch",
+      "kicker": "List 04 · publishes the first week of January",
+      "name": "The Switch List",
+      "hook": "Moves where the work transfers and the industry label doesn't.",
+      "explain": "Pairs of employers in different industries that run the same operations: the same job families, the same delivery mode, a shared portable capability. If you do the work at one, you already do it at the other.",
+      "reader": "People in their first or second job who think changing industry means starting over.",
+      "money": [
+        "Newsletter sponsor",
+        "Ladder reports for outplacement and internal mobility teams",
+        "Licensed data feed for job boards"
+      ],
+      "feature": "Amgen"
+    }
+  ],
+  "buyers": [
+    {
+      "who": "Employers on a list",
+      "want": "Applicants who know what the firm does.",
+      "get": "Activity Verified profile, badge licence for careers pages and job posts, the placement card for each list they are on.",
+      "never": "A placement, a rank, or a softer gap sentence."
+    },
+    {
+      "who": "Incumbents with a desk",
+      "want": "Early sight of new firms entering a line of work.",
+      "get": "Desk Watch: a quarterly note when a newco lands on one of their lines, with the shared tags and sources.",
+      "never": "A newco removed from the map."
+    },
+    {
+      "who": "Sponsors",
+      "want": "To be next to the list the generation reads.",
+      "get": "One presenting slot per list per year, marked on every page and send.",
+      "never": "Editorial review, or a say in the method."
+    },
+    {
+      "who": "Career centres and job boards",
+      "want": "A better way to search than industry.",
+      "get": "A campus or data licence for the activity graph: clusters, twins, ladders, hidden shops.",
+      "never": "Personal data. The map is firm-level only."
+    }
+  ],
+  "calendar": [
+    [
+      "5 Jan 2027",
+      "The Switch List",
+      "New-year job search peaks in the first two weeks."
+    ],
+    [
+      "Each ranking + 72h",
+      "Re-Filed",
+      "Publishes against every best-places ranking as it lands."
+    ],
+    [
+      "Week after spring Demo Day",
+      "Under Two",
+      "The cohort is fresh and every newco wants the card."
+    ],
+    [
+      "Early Sept 2027",
+      "Hidden Software Shops",
+      "Autumn new-grad recruiting opens."
+    ]
+  ]
+}
