@@ -1,9 +1,12 @@
-.PHONY: map poc lines bridge test validate clean
+.PHONY: map poc lines bridge lists test validate clean
 
 PYTHON ?= python3
 
 map:
 	$(PYTHON) pipeline/run.py --fail-on-scrub
+
+lists:
+	$(PYTHON) pipeline/gen_lists.py
 
 bridge:
 	$(PYTHON) pipeline/bridge.py
@@ -25,4 +28,4 @@ clean:
 	      out/scrub_report.json out/validate_report.json out/similarity.npy \
 	      out/poc_unbundle.json out/poc_unbundle.html \
 	      out/poc_bridge.json out/poc_bridge.html \
-	      out/lines.json
+	      out/lines.json out/lists.html

@@ -11,6 +11,7 @@ Stages
   6. lines      profiles (unbundle)        -> out/lines.json, poc_unbundle.html
   7. bridge     newcos + lines             -> fold 2025–26 firms onto line nodes
   8. page       map.json + template        -> out/orgmap.html
+  9. lists      map.json + data/lists.json -> out/lists.html
 
 Extraction of new profiles is deliberately NOT in this runner: it is an
 evidence-gathering step that a person or agent performs against schema.md.
@@ -30,6 +31,7 @@ STAGES = [
     ("lines", "pipeline/poc_unbundle.py"),
     ("bridge", "pipeline/bridge.py"),
     ("page", "pipeline/gen_page.py"),
+    ("lists", "pipeline/gen_lists.py"),
 ]
 
 

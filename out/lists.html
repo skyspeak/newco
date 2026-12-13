@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lists — four lists, ranked by what firms do</title>
+<meta name="description" content="Four annual lists from the Activity Map: Under Two, Re-Filed, Hidden Software Shops and The Switch List. Placement is not for sale.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; script-src 'sha256-jwgmDtproG1gSZpaqly45XS4B7iMOHoOGH+cIKcgUgk='; style-src 'unsafe-inline'; style-src-elem 'sha256-97WvjuYjR3FlcoGMnkOppnoedZxFpidCGKkverlRVjg='; style-src-attr 'unsafe-inline'">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#33415c; --ink3:#64748b; --line:#dbe2ea; --line2:#eef2f6;
+  --bg:#ffffff; --panel:#f7f9fc; --blue:#1a4fd6; --blue-l:#e8eeff; --sig:#c0392b;
+  --sig-l:#fdecea; --ok:#0f766e; --ok-l:#e6f4f1; --amber:#b45309; --amber-l:#fdf3e3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+a{color:var(--blue)}
+header.mast{border-bottom:2px solid var(--ink)}
+.mast .wrap{padding-top:30px;padding-bottom:22px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);font-weight:600;display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span{color:var(--ink3)}
+.eyebrow .flag{color:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 0;
+  font-weight:700;max-width:18ch}
+.dek{margin:12px 0 0;font-size:16px;color:var(--ink2);max-width:64ch}
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.jump a{padding:13px 14px;font-size:13px;font-weight:500;color:var(--ink3);
+  text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+nav.jump a:hover{color:var(--ink);border-bottom-color:var(--line)}
+nav.jump a.map{margin-left:auto;color:var(--blue)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border-top:1px solid var(--line);background:var(--panel)}
+.met{padding:15px 18px;border-right:1px solid var(--line)}
+.met:last-child{border-right:0}
+.met .v{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.met .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-top:3px}
+.met.hl .v{color:var(--sig)}
+.rule{margin:28px 0 0;border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;
+  display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.rule .seal{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;border:1.5px solid var(--sig);color:var(--sig);border-radius:4px;
+  padding:6px 9px;font-weight:600;grid-row:span 2}
+.rule h2{margin:0;font-size:18px}
+.rule p{margin:0;color:var(--ink2);font-size:14px;max-width:80ch}
+section.list,section.block{scroll-margin-top:52px}
+section.list{padding:44px 0 8px;border-bottom:1px solid var(--line)}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3)}
+.lname{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.025em;margin:6px 0 4px;line-height:1.05}
+.lname .n{font-family:'IBM Plex Mono',monospace;color:var(--sig);font-size:.7em;margin-left:8px;
+  vertical-align:.18em}
+.hook{font-size:18px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;max-width:44ch}
+.explain{color:var(--ink2);font-size:14.5px;margin:0 0 12px;max-width:68ch}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13px;margin:14px 0 0}
+.meta dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);padding-top:2px}
+.meta dd{margin:0;color:var(--ink2)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;margin:0 5px 5px 0;background:#fff;color:var(--ink2)}
+/* the card an honoree posts */
+.pcard{border:1.5px solid var(--ink);border-radius:8px;padding:16px 16px 14px;background:#fff;
+  box-shadow:6px 6px 0 var(--ink);position:relative}
+.pcard .top{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.pcard .top b{color:var(--sig)}
+.pcard .firm{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.1}
+.pcard .was{font-size:12.5px;color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--sig)}
+.pcard .is{font-size:14px;font-weight:600;margin:4px 0 10px}
+.pcard .tags{margin-top:8px}
+.pcard .foot{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:.06em}
+.pcard-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:0 0 8px}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+  padding:2px 7px;border-radius:3px;background:var(--blue-l);color:var(--blue);
+  margin:2px 3px 2px 0;white-space:nowrap;font-weight:500}
+.pill.g{background:var(--ok-l);color:var(--ok)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.n{background:#f1f5f9;color:var(--ink2)}
+.tbl{margin:24px 0 0;border:1px solid var(--line);border-radius:5px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);
+  font-weight:600;padding:9px 11px;border-bottom:1.5px solid var(--ink);white-space:nowrap;background:#fff}
+td{padding:10px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.rk{font-family:'IBM Plex Mono',monospace;color:var(--ink3);width:34px}
+td.firm{font-weight:600;white-space:nowrap}
+td.sm{color:var(--ink2);font-size:13px;max-width:52ch}
+td.lab,td .lab{color:var(--ink3);font-size:12.5px}
+td.pair{min-width:150px;max-width:230px}
+.bar{height:7px;background:var(--line2);border-radius:4px;width:120px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+tr.more{display:none}
+.tbl.open tr.more{display:table-row}
+.morebtn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--panel);
+  padding:10px;font:inherit;font-size:13px;color:var(--blue);cursor:pointer;font-weight:500}
+.tbl.open .morebtn{display:none}
+h2.sec{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink2);max-width:70ch;margin:0 0 20px;font-size:14.5px}
+section.block{padding:48px 0 12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.buyer{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff}
+.buyer h3{margin:0 0 8px;font-size:15px}
+.buyer .row{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.buyer .row b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--ink3);font-weight:600;margin-bottom:2px}
+.buyer .row.never b{color:var(--sig)}
+.cal{border-left:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.cal li{position:relative;padding:0 0 18px 22px;display:grid;grid-template-columns:190px 210px 1fr;gap:12px}
+.cal li:before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;
+  border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.cal .d{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--blue);font-weight:600}
+.cal .w{font-weight:600}
+.cal .y{color:var(--ink2);font-size:13.5px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:8px 0 0}
+.cta .box{border:1.5px solid var(--ink);border-radius:6px;padding:18px}
+.cta h3{margin:0 0 6px;font-size:16px}
+.cta p{margin:0 0 12px;font-size:13.5px;color:var(--ink2)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;
+  padding:9px 14px;font-size:13px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.soon{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber)}
+footer{border-top:2px solid var(--ink);margin-top:56px;padding:22px 0 40px;font-size:12.5px;color:var(--ink3)}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .lhead{grid-template-columns:1fr}
+  .cal li{grid-template-columns:1fr;gap:2px}
+  .meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p class="dek" id="dek"></p>
+  </div>
+  <div class="strip" id="strip"></div>
+</header>
+<nav class="jump"><div class="wrap" id="jump"></div></nav>
+<main class="wrap">
+  <div class="rule" id="rule"></div>
+  <div id="lists"></div>
+  <section class="block" id="who-pays">
+    <h2 class="sec">Who pays, and what they never get</h2>
+    <p class="lede">The lists are free to read. The money comes from the people the lists are about, and each of them buys distribution or data, not a position.</p>
+    <div class="grid4" id="buyers"></div>
+  </section>
+  <section class="block" id="calendar">
+    <h2 class="sec">The year</h2>
+    <p class="lede">Each list publishes when its reader is already looking.</p>
+    <ol class="cal" id="cal"></ol>
+  </section>
+  <section class="block" id="take-part">
+    <h2 class="sec">Take part</h2>
+    <div class="cta" id="cta"></div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+const D = {"ed":{"edition":"2027","asof":"2026-12-13","status":"preview","contact_url":"","nominate_url":"https://github.com/skyspeak/newco/issues/new?title=Nomination%3A%20\u0026body=Firm%3A%0ADomain%3A%0APublic%20source%20URLs%20(about%20page%2C%2010-K%2C%20careers)%3A%0A","correct_url":"https://github.com/skyspeak/newco/issues/new?title=Correction%3A%20\u0026body=Firm%3A%0AWhat%20the%20map%20gets%20wrong%3A%0APublic%20source%20URLs%3A%0A","masthead":{"eyebrow":"The Lists","title":"Four lists, ranked by what firms do","dek":"Every best-places list files an employer by its industry label. The map contradicts 31% of those labels. These four lists are the same map, read for the people choosing where to work, the firms being chosen, and the incumbents whose work is being taken."},"rule":{"title":"Placement is not for sale","body":"A firm joins a list only when the map places it: two shared capability tags, each traced to a public source someone read. Sponsors, badge licensees and Desk Watch subscribers get distribution and data. None of them can add, move or remove a name. A firm can ask for a correction, with sources, for free."},"lists":[{"id":"under-two","kicker":"List 01 \u00b7 publishes after spring Demo Day","name":"Under Two","hook":"Other lists rank the founders. This one names the desk each new firm is coming for.","explain":"Firms incorporated in 2025 or 2026, each placed on the incumbent line of work it shares two capability tags with. The YC industry label is shown next to the placement. The two disagree for 18 of the 19.","reader":"People deciding whether to join a two-year-old firm, and the incumbents on the other side of the desk.","money":["Presenting sponsor (one a year)","Desk Watch subscription for incumbents","Honoree kit: badge licence and placement card"],"feature":"Martini","rows":[{"n":"LegalOS","d":"legalos.ai","yc":"legal tech","yr":2024,"cl":"Advisory, assurance \u0026 systems integration","desk":"EY","shared":["audit-and-assurance","management-consulting","transaction-advisory"],"br":"Petition production is professional-services delivery, the same mode as listed advisory firms.","u":"https://www.ycombinator.com/companies/legalos"},{"n":"Foreman","d":"foreman.co","yc":"construction / SaaS","yr":2026,"cl":"Built environment \u0026 infrastructure programs","desk":"AECOM","shared":["construction-management","infrastructure-engineering","program-management"],"br":"Job-site administration is the same program-management work listed engineering and homebuilding firms already staff.","u":"https://www.ycombinator.com/companies/foreman"},{"n":"Squid","d":"squid.energy","yc":"climate / grid software","yr":2026,"cl":"Built environment \u0026 infrastructure programs","desk":"Chevron","shared":["lower-carbon-energy-transition","pipeline-and-logistics"],"br":"Network planning is already how regulated energy and infrastructure firms run the grid.","u":"https://www.ycombinator.com/companies/squid"},{"n":"Overdrive Health","d":"","yc":"digital health / billing","yr":2025,"cl":"Care delivery \u0026 population risk","desk":"AdventHealth","shared":["clinical-care-delivery","value-based-care"],"br":"Revenue-cycle operations sit next to listed health systems and insurers, not next to a generic AI lab.","u":"https://www.ycombinator.com/companies/overdrive-health"},{"n":"Ruma Care","d":"rumacare.com","yc":"digital health / clinics","yr":2025,"cl":"Care delivery \u0026 population risk","desk":"AdventHealth","shared":["clinical-care-delivery","value-based-care"],"br":"Infusion-clinic operations are care delivery plus pharmacy-benefit work, already on the listed health-system map.","u":"https://www.ycombinator.com/companies/ruma-care"},{"n":"Martini","d":"martini.film","yc":"media / generative video","yr":2025,"cl":"Destination entertainment \u0026 parks","desk":"The Walt Disney Company \u00b7 Disney Entertainment (film, TV, streaming)","shared":["content-distribution","film-and-tv-production"],"br":"Shot production is content operations already running at listed entertainment firms, even when the camera is a model.","u":"https://www.ycombinator.com/companies/martini"},{"n":"Congruent","d":"congruent.io","yc":"autonomy / sensors","yr":2025,"cl":"Engineered hardware \u0026 defense systems","desk":"Ford Motor Company","shared":["electric-vehicle-development","vehicle-design-and-engineering"],"br":"Vehicle sensing is an OEM and tier-one line of work, not a generic software category.","u":"https://www.ycombinator.com/companies/congruent"},{"n":"RoboDock","d":"robodock.tech","yc":"robotics / autonomy","yr":2025,"cl":"Engineered hardware \u0026 defense systems","desk":"General Motors \u00b7 GMNA (North America vehicles)","shared":["electric-vehicle-development","vehicle-manufacturing"],"br":"Depot operations are the unglamorous half of vehicle programs already run by listed OEMs and carriers.","u":"https://www.ycombinator.com/companies/robodock"},{"n":"Seeing Systems","d":"seeing-systems.com","yc":"defense / drones","yr":2026,"cl":"Engineered hardware \u0026 defense systems","desk":"L3Harris Technologies","shared":["electronic-warfare","missile-defense"],"br":"Unmanned strike and sensing is already inside listed aerospace-and-defense programs.","u":"https://www.ycombinator.com/companies/seeing-systems"},{"n":"Condor Energy","d":"condor.energy","yc":"climate / energy software","yr":2026,"cl":"Molecules, barrels \u0026 regulated pipelines","desk":"Chevron","shared":["global-energy-trading","lower-carbon-energy-transition","pipeline-and-logistics"],"br":"Power procurement is the energy firm's work, even when the buyer is a retailer or a compute campus.","u":"https://www.ycombinator.com/companies/condor-energy"},{"n":"ClaimGlide","d":"claimglide.com","yc":"digital health","yr":2025,"cl":"Money movement, risk \u0026 claims","desk":"","shared":[],"br":"Prior-auth is a claims workflow already staffed inside listed providers and payers.","u":"https://www.ycombinator.com/companies/claimglide"},{"n":"Copperlane","d":"copperlane.ai","yc":"fintech / mortgage","yr":2025,"cl":"Money movement, risk \u0026 claims","desk":"Rocket Companies","shared":["consumer-lending","digital-mortgage-origination","loan-servicing"],"br":"Origination intake is already a named capability at listed mortgage platforms.","u":"https://www.ycombinator.com/companies/copperlane"},{"n":"InventoryQuant","d":"inventoryquant.com","yc":"insurance / AI","yr":2025,"cl":"Money movement, risk \u0026 claims","desk":"Acuity Insurance","shared":["claims-adjudication","personal-lines-insurance"],"br":"Contents inventory is a claims step, not a grocery step, even though the word is inventory.","u":"https://www.ycombinator.com/companies/inventoryquant"},{"n":"Panta","d":"pantainsure.com","yc":"fintech / insurance","yr":2025,"cl":"Money movement, risk \u0026 claims","desk":"Acuity Insurance","shared":["actuarial-modeling","claims-adjudication","personal-lines-insurance"],"br":"Brokerage operations are the same claims-and-placement work already running at listed insurers.","u":"https://www.ycombinator.com/companies/panta"},{"n":"Sequence Markets","d":"sequencemkts.com","yc":"crypto / trading","yr":2026,"cl":"Money movement, risk \u0026 claims","desk":"Bank of America \u00b7 Global Markets","shared":["capital-markets","payment-processing"],"br":"Venue-to-venue execution is the same transaction-processing work capital-markets desks already do.","u":"https://www.ycombinator.com/companies/sequence-markets"},{"n":"Visibl Semiconductors","d":"visiblsemi.com","yc":"semiconductors / AI","yr":2024,"cl":"Platforms, silicon \u0026 content systems","desk":"Intel","shared":["semiconductor-design","semiconductor-fabrication"],"br":"Custom silicon for power is the same design-and-fab work the listed chip firms already run.","u":"https://www.ycombinator.com/companies/visibl-semiconductors"},{"n":"Haladir","d":"haladir.com","yc":"B2B / logistics AI","yr":2025,"cl":"Store networks \u0026 physical distribution","desk":"Lowe's Companies","shared":["fulfillment-network","inventory-management"],"br":"A logistics decision layer, not a new retailer. The work already lives in fulfillment networks.","u":"https://www.ycombinator.com/companies/haladir"},{"n":"One Robot","d":"onerobot.io","yc":"robotics / AI","yr":2025,"cl":"Store networks \u0026 physical distribution","desk":"Lowe's Companies","shared":["fulfillment-network","inventory-management"],"br":"Warehouse manipulation is already the staffing story inside store-network and fulfillment firms.","u":"https://www.ycombinator.com/companies/one-robot"},{"n":"Origami Robotics","d":"origami-robotics.com","yc":"robotics / physical AI","yr":2026,"cl":"Store networks \u0026 physical distribution","desk":"Amazon","shared":["fulfillment-network","robotics-fulfillment"],"br":"Dexterous picking is a line of work already staffed on fulfillment floors and assembly lines.","u":"https://www.ycombinator.com/companies/origami-robotics"}],"feature_row":5},{"id":"refiled","kicker":"List 02 \u00b7 within 72 hours of each ranking","name":"Re-Filed","hook":"The best places to work, filed by what they do.","explain":"Each time a best-places ranking publishes, the map re-files its firms by activity evidence. These are the firms where the index label and the work disagree, with the gap in one sentence.","reader":"Job seekers who searched the wrong industry, and employers whose label sends them the wrong applicants.","money":["Free correction with sources","Activity Verified profile and badge","Rapid-response press note per ranking"],"feature":"Amazon","rows":[{"n":"Abbott","lab":"Hospitals and Health Care","was":"healthcare-provider","is":"pharma-biotech","gap":"Indexed as 'Hospitals and Health Care' \u2014 significantly misleading. Abbott does not operate hospitals; it manufactures and sells medical devices, diagnostics instruments, and nutrition products.","t":["cardiac-rhythm-management","clinical-nutrition","continuous-glucose-monitoring","diagnostics-instruments"]},{"n":"Air Products","lab":"Chemical Manufacturing","was":"industrial-manufacturing","is":"energy-utilities","gap":"Labeled Chemical Manufacturing; Air Products is primarily an industrial gases and energy infrastructure company \u2014 it does not make chemicals for sale but rather supplies the gases that enable chemical manufacturing, electronics, medical imaging, and is now a\u2026","t":["cryogenic-engineering","electronics-gases","energy-transition-infrastructure","gas-equipment-manufacturing"]},{"n":"Alaska Airlines","lab":"Airlines \u0026 Aviation","was":"transport-logistics","is":"hospitality-travel","gap":"The 'Alaska Airlines' name implies a West Coast/Alaska regional carrier; post-2024 the company is a global airline including the Pacific, Hawaii inter-island, and international widebody routes \u2014 much broader than the name implies.","t":["aircraft-maintenance-and-repair","cargo-air-transport","co-brand-credit-card-partnership","hub-and-spoke-network-operations"]},{"n":"Albemarle","lab":"Chemical Manufacturing","was":"industrial-manufacturing","is":"energy-utilities","gap":"Labeled as 'Chemical Manufacturing' which is technically accurate but obscures that Albemarle is the world's largest lithium producer and is now primarily a critical minerals company for the energy transition.","t":["battery-materials-supply","bromine-chemistry","critical-minerals-supply-chain","flame-retardant-production"]},{"n":"Amazon","lab":"Software Development","was":"technology","is":"media-entertainment","gap":"Amazon is classified as 'Software Development' by best-places-to-work indexes, and to many connotes online shopping \u2014 but the activity evidence shows a conglomerate spanning cloud infrastructure (AWS, the largest profit center), custom chip manufacturing, an\u2026","t":["ad-inventory-marketplace","ai-ml-platform","cloud-infrastructure-services","consumer-electronics"]},{"n":"AMC","lab":"Entertainment Providers","was":"media-entertainment","is":"transport-logistics","gap":"Index label 'Entertainment Providers' is accurate but could imply content creation; AMC does not produce films \u2014 it exhibits films made by studios, earning revenue primarily from ticket sales, concessions, and advertising rather than IP or content creation.","t":["concessions-operations","in-theater-advertising","loyalty-and-subscription-program","movie-exhibition"]},{"n":"Bain \u0026 Company","lab":"Consulting Finance \u0026 Insurance","was":"financial-services","is":"professional-services","gap":"Index label 'Consulting Finance \u0026 Insurance' implies financial-sector-specific work; Bain is a general management consulting firm serving all industries globally, with private equity being a prominent practice but not the sole or majority client base.","t":["change-management","customer-experience-design","digital-transformation-consulting","go-to-market-strategy"]},{"n":"Brightview Senior Living","lab":"Hospitality","was":"hospitality-travel","is":"healthcare-provider","gap":"Indexed as 'Hospitality' \u2014 partially true in that hospitality-style amenities are part of the model, but the primary activity is residential senior care including assisted living and dementia care requiring nursing and clinical staffing, not a conventional\u2026","t":["assisted-living","clinical-care-delivery","food-and-dining-services","independent-senior-living"]},{"n":"Cheesecake Factory","lab":"Restaurants \u0026 Food Service","was":"hospitality-travel","is":"food-restaurant","gap":"Name suggests a single dessert-focused restaurant; activity evidence shows a multi-brand restaurant group with industrial bakery manufacturing operations, 250-item scratch menus unusual for the industry, and wholesale supply of cheesecakes to other\u2026","t":["consumer-dining-experience","food-supply-chain","franchise-and-licensing","full-service-restaurant-operations"]},{"n":"Comcast","lab":"Telecommunications","was":"technology","is":"media-entertainment","gap":"Comcast is widely perceived as a cable/internet company; activity evidence shows it is equally a media conglomerate (NBC network, cable channels, Peacock streaming) and a theme park operator (Universal Studios), plus an international broadband operator (Sky).","t":["ad-inventory-marketplace","broadband-internet-service","broadcast-and-cable-network-production","cable-tv-and-video-distribution"]},{"n":"Dutch Bros","lab":"Restaurants \u0026 Food Service","was":"hospitality-travel","is":"food-restaurant","gap":"Dutch Bros could be mistaken for a small regional chain; it is publicly traded (NYSE: BROS) with hundreds of locations and an aggressive national expansion strategy.","t":["beverage-customization","drive-thru-foodservice","franchise-expansion","loyalty-and-rewards-program"]},{"n":"EY","lab":"IT Services and IT Consulting","was":"technology","is":"professional-services","gap":"The index label 'IT Services and IT Consulting' significantly misrepresents EY. The firm's core business is audit/assurance (financial reporting verification for capital markets) and tax advisory \u2014 not IT services.","t":["ai-strategy-consulting","audit-and-assurance","digital-transformation-advisory","management-consulting"]},{"n":"Grainger","lab":"Manufacturing","was":"industrial-manufacturing","is":"retail-consumer","gap":"Indexed as 'Manufacturing' but Grainger manufactures nothing \u2014 it is a wholesale distributor and B2B marketplace for industrial supplies.","t":["b2b-e-commerce","consultative-b2b-sales","industrial-branch-network","industrial-supply-chain"]},{"n":"In-N-Out Burger","lab":"Restaurants \u0026 Food Service","was":"hospitality-travel","is":"food-restaurant","gap":"The 'Restaurants \u0026 Food Service' label is accurate but hides that In-N-Out Burger is also a vertically integrated food logistics company operating 8 regional distribution centers and a rigorous supplier quality program \u2014 more supply chain infrastructure than\u2026","t":["cold-chain-logistics","food-safety-and-quality-assurance","fresh-food-preparation","owned-distribution-centers"]},{"n":"Johnson \u0026 Johnson","lab":"Hospitals \u0026 Health Care","was":"healthcare-provider","is":"pharma-biotech","gap":"The J\u0026J name historically evoked consumer brands like Band-Aid and baby shampoo; since the 2023 Kenvue spinoff, the company is now purely a pharmaceutical and medical device manufacturer with no consumer products \u2014 the index label of 'Hospitals \u0026 Health Care'\u2026","t":["clinical-trial-operations","electrophysiology-systems","global-pharma-commercialization","immunology-treatments"]},{"n":"Lear Corporation","lab":"Motor Vehicle Manufacturing","was":"industrial-manufacturing","is":"transport-logistics","gap":"Index label 'Motor Vehicle Manufacturing' implies Lear makes vehicles; it is a tier-1 automotive supplier making components (seats and electrical/electronic systems) \u2014 never complete vehicles.","t":["automotive-oem-partnerships","automotive-tier-1-supply","battery-management-systems","electrical-distribution-systems"]},{"n":"Mars","lab":"Manufacturing \u0026 Energy","was":"industrial-manufacturing","is":"pharma-biotech","gap":"The name 'Mars' evokes chocolate and candy, but by headcount and arguably by revenue the company is now as much a pet care company as a confectionery company \u2014 it operates a network of veterinary hospitals and is the world's largest pet food company.","t":["animal-genetics-diagnostics","cold-chain-logistics","confectionery-production","consumer-packaged-goods-manufacturing"]},{"n":"Medline","lab":"Medical Equipment Manufacturing","was":"pharma-biotech","is":"retail-consumer","gap":"The 'Medical Equipment Manufacturing' index label underrepresents Medline's scope \u2014 it is as much a logistics and supply chain company as a manufacturer, operating an end-to-end integrated supply chain serving every point of care from hospital operating rooms\u2026","t":["clinical-solutions-and-education","front-line-care-products","healthcare-supply-chain-distribution","inventory-management"]},{"n":"PepsiCo","lab":"Food and Beverage Services; Food \u0026 Beverage Services","was":"hospitality-travel","is":"transport-logistics","gap":"PepsiCo is widely perceived as a beverage company, but roughly half its revenue comes from food (Frito-Lay, Quaker).","t":["agricultural-supply-chain","beverage-manufacturing","brand-portfolio-management","consumer-packaged-goods-distribution"]},{"n":"RDSolutions","lab":"Management \u0026 Consulting","was":"professional-services","is":"retail-consumer","gap":"The index label 'Management \u0026 Consulting' is misleading. RDSolutions is primarily a field execution and retail data company \u2014 it deploys thousands of in-store merchandising reps and operates a data platform.","t":["competitive-pricing-intelligence","cpg-sales-support","field-service-merchandising","out-of-stock-resolution"]},{"n":"Ryan","lab":"Consulting Finance \u0026 Insurance","was":"financial-services","is":"professional-services","gap":"Labeled Consulting Finance \u0026 Insurance; Ryan is a tax-only specialist firm \u2014 its entire business is tax services, tax recovery and tax technology, with no insurance or general finance practice; the label implies broader finance scope that does not match.","t":["credits-and-incentives","income-tax-advisory","international-tax","property-tax-management"]},{"n":"Stake Center Locating","lab":"Energy Mining \u0026 Utilities","was":"industrial-manufacturing","is":"energy-utilities","gap":"The 'Energy Mining \u0026 Utilities' index label implies Stake Center is an energy producer or utility operator; it is actually a B2B field services company that locates other utilities' underground infrastructure before construction crews dig.","t":["b2b-utility-services","damage-prevention-services","fiber-optic-network-locating","field-service-technicians"]}],"feature_row":4},{"id":"hidden-software","kicker":"List 03 \u00b7 publishes for autumn new-grad hiring","name":"Hidden Software Shops","hook":"Engineering jobs at firms nobody files under tech.","explain":"Employers whose staffed job families are at least 20% software engineering while every index calls them something else: banks, insurers, carmakers, a government contractor.","reader":"Engineers who want the work without the tech-sector layoff cycle, and the career centres advising them.","money":["Sponsored employer slots, marked as sponsored","Campus licence for career centres","Recruiter seats on the firm lookup"],"feature":"Bank of America","rows":[{"n":"Accenture","lab":"Business Consulting and Services; Professional Services","sh":0.45,"t":["cybersecurity-services","management-consulting","sustainability-consulting"]},{"n":"Fidelity Investments","lab":"Financial Services","sh":0.45,"t":[]},{"n":"Bank of America","lab":"Banking; Financial Services","sh":0.4,"t":[]},{"n":"American Express","lab":"Financial Services; Financial Services \u0026 Insurance","sh":0.37,"t":["loyalty-programs"]},{"n":"Credit Acceptance","lab":"Financial Services \u0026 Insurance","sh":0.35,"t":[]},{"n":"JPMorganChase","lab":"Financial Services","sh":0.35,"t":[]},{"n":"ADP","lab":"Human Resources Services","sh":0.3,"t":["regulatory-compliance-ops"]},{"n":"Capital One","lab":"Financial Services","sh":0.3,"t":["data-and-analytics"]},{"n":"Progressive","lab":"Financial Services \u0026 Insurance","sh":0.3,"t":[]},{"n":"Siemens","lab":"Automation Machinery Manufacturing; Manufacturing \u0026 Energy","sh":0.3,"t":[]},{"n":"Maximus","lab":"Government Administration","sh":0.27,"t":[]},{"n":"General Motors","lab":"Motor Vehicle Manufacturing","sh":0.25,"t":["supply-chain-management"]},{"n":"Rocket Companies","lab":"Financial Services \u0026 Insurance","sh":0.25,"t":[]},{"n":"Sony","lab":"Entertainment Providers","sh":0.25,"t":["consumer-electronics-manufacturing","gaming-platform","ip-portfolio-management","semiconductor-fabrication"]},{"n":"Walmart","lab":"Retail","sh":0.25,"t":["global-supply-chain","last-mile-delivery"]},{"n":"Deutsche Telekom","lab":"Telecommunications","sh":0.22,"t":["digital-transformation-consulting"]},{"n":"Bain \u0026 Company","lab":"Consulting Finance \u0026 Insurance","sh":0.2,"t":[]},{"n":"John Deere","lab":"Machinery Manufacturing","sh":0.2,"t":[]},{"n":"Lockheed Martin","lab":"Defense and Space Manufacturing; Aerospace \u0026 Defense","sh":0.2,"t":[]}],"feature_row":2},{"id":"switch","kicker":"List 04 \u00b7 publishes the first week of January","name":"The Switch List","hook":"Moves where the work transfers and the industry label doesn't.","explain":"Pairs of employers in different industries that run the same operations: the same job families, the same delivery mode, a shared portable capability. If you do the work at one, you already do it at the other.","reader":"People in their first or second job who think changing industry means starting over.","money":["Newsletter sponsor","Ladder reports for outplacement and internal mobility teams","Licensed data feed for job boards"],"feature":"Amgen","rows":[{"a":"Abbott","al":"Hospitals and Health Care","b":"AkzoNobel","bl":"Chemical Manufacturing","v":0.848,"cap":["global-distribution"],"fam":["manufacturing-and-production","regulatory-and-quality","research-and-development"]},{"a":"Baird","al":"Financial Services \u0026 Insurance","b":"Plante Moran","bl":"Professional Services","v":0.556,"cap":["mergers-and-acquisitions-advisory"],"fam":["corporate-and-administrative"]},{"a":"Boeing","al":"Aviation and Aerospace Component Manufacturing","b":"General Motors","bl":"Motor Vehicle Manufacturing","v":0.536,"cap":["supply-chain-management"],"fam":["software-engineering"]},{"a":"AkzoNobel","al":"Chemical Manufacturing","b":"Procter \u0026 Gamble","bl":"Manufacturing","v":0.508,"cap":["global-distribution"],"fam":["research-and-development","supply-chain-and-logistics"]},{"a":"H-E-B","al":"Retail \u0026 Wholesale; Retail","b":"In-N-Out Burger","bl":"Restaurants \u0026 Food Service","v":0.487,"cap":["cold-chain-logistics"],"fam":[]},{"a":"H-E-B","al":"Retail \u0026 Wholesale; Retail","b":"Mars","bl":"Manufacturing \u0026 Energy","v":0.478,"cap":["cold-chain-logistics"],"fam":["manufacturing-and-production","supply-chain-and-logistics"]},{"a":"FedEx","al":"Freight and Package Transportation; Freight \u0026 Package Transportation","b":"Lowe's Companies","bl":"Retail","v":0.475,"cap":["fulfillment-network","supply-chain-management"],"fam":["software-engineering"]},{"a":"Amgen","al":"Biotechnology Research","b":"H-E-B","bl":"Retail \u0026 Wholesale; Retail","v":0.474,"cap":["cold-chain-logistics"],"fam":["supply-chain-and-logistics"]},{"a":"AkzoNobel","al":"Chemical Manufacturing","b":"Alcon","bl":"Medical Equipment Manufacturing","v":0.472,"cap":[],"fam":["manufacturing-and-production","research-and-development","sales-and-marketing"]},{"a":"Abbott","al":"Hospitals and Health Care","b":"Procter \u0026 Gamble","bl":"Manufacturing","v":0.462,"cap":["global-distribution"],"fam":["research-and-development","supply-chain-and-logistics"]},{"a":"Bain \u0026 Company","al":"Consulting Finance \u0026 Insurance","b":"Infosys","bl":"IT Services and IT Consulting","v":0.426,"cap":["digital-transformation-consulting"],"fam":["data-and-analytics","software-engineering"]},{"a":"Medline","al":"Medical Equipment Manufacturing","b":"PepsiCo","bl":"Food and Beverage Services; Food \u0026 Beverage Services","v":0.423,"cap":[],"fam":["corporate-and-administrative","manufacturing-and-production","supply-chain-and-distribution-logistics"]},{"a":"Amgen","al":"Biotechnology Research","b":"In-N-Out Burger","bl":"Restaurants \u0026 Food Service","v":0.407,"cap":["cold-chain-logistics"],"fam":[]},{"a":"Apple","al":"Computers and Electronics Manufacturing; Information Technology","b":"lululemon","bl":"Retail \u0026 Wholesale","v":0.395,"cap":["retail-store-operations"],"fam":["supply-chain-and-logistics"]},{"a":"Power Home Remodeling","al":"Construction Repair \u0026 Maintenance Services; Construction","b":"Stake Center Locating","bl":"Energy Mining \u0026 Utilities","v":0.389,"cap":["field-service-technicians"],"fam":[]},{"a":"Bath \u0026 Body Works","al":"Retail \u0026 Wholesale; Retail","b":"Hyatt","bl":"Hospitality","v":0.387,"cap":["franchise-licensing"],"fam":[]},{"a":"Bath \u0026 Body Works","al":"Retail \u0026 Wholesale; Retail","b":"Marriott International","bl":"Hospitality","v":0.369,"cap":["franchise-licensing"],"fam":[]},{"a":"In-N-Out Burger","al":"Restaurants \u0026 Food Service","b":"UPS","bl":"Freight \u0026 Package Transportation","v":0.368,"cap":["cold-chain-logistics"],"fam":[]},{"a":"Bain \u0026 Company","al":"Consulting Finance \u0026 Insurance","b":"Booz Allen Hamilton","bl":"Information Technology","v":0.361,"cap":[],"fam":["management-consulting","software-engineering"]},{"a":"CVS Health","al":"Hospitals and Health Care; Hospitals \u0026 Health Care","b":"Publix","bl":"Retail","v":0.358,"cap":["specialty-pharmacy"],"fam":[]},{"a":"Lowe's Companies","al":"Retail","b":"UPS","bl":"Freight \u0026 Package Transportation","v":0.355,"cap":["supply-chain-management"],"fam":["software-engineering"]},{"a":"Lockheed Martin","al":"Defense and Space Manufacturing; Aerospace \u0026 Defense","b":"World Wide Technology","bl":"Information Technology","v":0.353,"cap":[],"fam":["ai-and-ml","cybersecurity","software-engineering"]}],"feature_row":7}],"buyers":[{"who":"Employers on a list","want":"Applicants who know what the firm does.","get":"Activity Verified profile, badge licence for careers pages and job posts, the placement card for each list they are on.","never":"A placement, a rank, or a softer gap sentence."},{"who":"Incumbents with a desk","want":"Early sight of new firms entering a line of work.","get":"Desk Watch: a quarterly note when a newco lands on one of their lines, with the shared tags and sources.","never":"A newco removed from the map."},{"who":"Sponsors","want":"To be next to the list the generation reads.","get":"One presenting slot per list per year, marked on every page and send.","never":"Editorial review, or a say in the method."},{"who":"Career centres and job boards","want":"A better way to search than industry.","get":"A campus or data licence for the activity graph: clusters, twins, ladders, hidden shops.","never":"Personal data. The map is firm-level only."}],"calendar":[["5 Jan 2027","The Switch List","New-year job search peaks in the first two weeks."],["Each ranking + 72h","Re-Filed","Publishes against every best-places ranking as it lands."],["Week after spring Demo Day","Under Two","The cohort is fresh and every newco wants the card."],["Early Sept 2027","Hidden Software Shops","Autumn new-grad recruiting opens."]]},"stats":{"firms":278,"indexes":5,"mismatch":"31%","newcos":19,"generated":"2026-09-14"}};
+const E = D.ed, S = D.stats;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeUrl(u){
+  const raw = String(u||"").trim();
+  if (!/^https:\/\//i.test(raw)) return "";
+  try { const x = new URL(raw); return (x.username||x.password) ? "" : x.href; } catch (e) { return ""; }
+}
+const pills = (a,cls) => (a||[]).map(t=>`<span class="pill ${cls||''}">${esc(t)}</span>`).join("");
+const pct = v => Math.round((v||0)*100)+"%";
+const nice = s => String(s||"").replace(/-/g," ");
+const LIMIT = 8;
+
+document.getElementById("eyebrow").innerHTML =
+  `${esc(E.masthead.eyebrow)} <span>${esc(E.edition)} edition</span>` +
+  (E.status==="preview" ? ` <span class="flag">preview · as of ${esc(E.asof)}</span>` : "");
+document.getElementById("title").textContent = E.masthead.title;
+document.getElementById("dek").textContent = E.masthead.dek;
+document.getElementById("strip").innerHTML = [
+  [S.firms, "firms on the map"], [S.indexes, "rankings re-read"],
+  [S.mismatch, "index labels contradicted", 1], [S.newcos, "firms under two"],
+  [E.lists.length, "lists a year"], ["0", "placements sold"],
+].map(m=>`<div class="met${m[2]?' hl':''}"><div class="v">${esc(m[0])}</div><div class="k">${esc(m[1])}</div></div>`).join("");
+document.getElementById("jump").innerHTML =
+  E.lists.map(l=>`<a href="#${esc(l.id)}">${esc(l.name)}</a>`).join("") +
+  `<a href="#who-pays">Who pays</a><a href="#calendar">The year</a><a href="#take-part">Take part</a>` +
+  `<a class="map" href="./">The map →</a>`;
+document.getElementById("rule").innerHTML =
+  `<div class="seal">No pay<br>to place</div><h2>${esc(E.rule.title)}</h2><p>${esc(E.rule.body)}</p>`;
+
+function card(list, r){
+  const head = `<div class="top"><span>${esc(E.masthead.eyebrow)} · ${esc(E.edition)}</span><b>${esc(list.name)}</b></div>`;
+  const foot = `<div class="foot">placed by two shared capability tags · sources public</div>`;
+  if (list.id==="under-two") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.yc)}</div>` +
+    `<div class="is">Coming for: ${esc(r.desk||"no desk yet")}</div><div class="tags">${pills(r.shared,'a')}</div>` + foot;
+  if (list.id==="refiled") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.lab)}</div>` +
+    `<div class="is">Does: ${esc(nice(r.is))}</div><div class="tags">${pills(r.t,'g')}</div>` + foot;
+  if (list.id==="hidden-software") return head +
+    `<div class="firm">${esc(r.n)}</div><div class="was">${esc(r.lab)}</div>` +
+    `<div class="is">${pct(r.sh)} of staffed families are software engineering</div>` + foot;
+  return head +
+    `<div class="firm">${esc(r.a)} → ${esc(r.b)}</div><div class="was">${esc(r.al)} → ${esc(r.bl)}</div>` +
+    `<div class="is">Same operations, ${pct(r.v)} match</div><div class="tags">${pills(r.cap.length?r.cap:r.fam,'a')}</div>` + foot;
+}
+
+const COLS = {
+  "under-two": [["Firm"],["YC calls it"],["Map places it on"],["The bridge"]],
+  "refiled": [["Firm"],["Index says"],["The work"],["The gap"]],
+  "hidden-software": [["Firm"],["Index label"],["Software share"],["Work the label hides"]],
+  "switch": [["From"],["To"],["Shared operations"],["Match"]],
+};
+function row(list, r){
+  if (list.id==="under-two") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.yc)}</td>` +
+    `<td><b>${esc(r.desk||"—")}</b><br>${pills(r.shared,'a')}</td><td class="sm">${esc(r.br)}</td>`;
+  if (list.id==="refiled") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.lab)}</td>` +
+    `<td><b>${esc(nice(r.is))}</b><br>${pills(r.t,'g')}</td><td class="sm">${esc(r.gap)}</td>`;
+  if (list.id==="hidden-software") return `<td class="firm">${esc(r.n)}</td><td class="lab">${esc(r.lab)}</td>` +
+    `<td class="mono">${pct(r.sh)}<div class="bar"><i style="width:${Math.min(100,Math.round(r.sh*100/0.7))}%"></i></div></td><td>${pills(r.t,'n')}</td>`;
+  return `<td class="pair"><b>${esc(r.a)}</b><br><span class="lab">${esc(r.al)}</span></td>` +
+    `<td class="pair"><b>${esc(r.b)}</b><br><span class="lab">${esc(r.bl)}</span></td>` +
+    `<td>${pills(r.cap,'a')}${pills(r.fam,'n')}</td><td class="mono">${pct(r.v)}</td>`;
+}
+
+document.getElementById("lists").innerHTML = E.lists.map(l => {
+  const rows = l.rows.map((r,i)=>`<tr class="${i>=LIMIT?'more':''}"><td class="rk">${String(i+1).padStart(2,"0")}</td>${row(l,r)}</tr>`).join("");
+  const more = l.rows.length > LIMIT ? `<button class="morebtn" data-more="${esc(l.id)}">Show all ${l.rows.length}</button>` : "";
+  return `<section class="list" id="${esc(l.id)}">
+    <div class="lhead">
+      <div>
+        <div class="kicker">${esc(l.kicker)}</div>
+        <h2 class="lname">${esc(l.name)}<span class="n">${l.rows.length}</span></h2>
+        <p class="hook">${esc(l.hook)}</p>
+        <p class="explain">${esc(l.explain)}</p>
+        <dl class="meta">
+          <dt>Who reads it</dt><dd>${esc(l.reader)}</dd>
+          <dt>How it pays</dt><dd>${l.money.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</dd>
+        </dl>
+      </div>
+      <div><p class="pcard-label">The card a firm on this list posts</p><div class="pcard">${card(l, l.rows[l.feature_row||0])}</div></div>
+    </div>
+    <div class="tbl" id="t-${esc(l.id)}"><table>
+      <thead><tr><th></th>${COLS[l.id].map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead>
+      <tbody>${rows}</tbody></table>${more}</div>
+  </section>`;
+}).join("");
+document.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () =>
+  document.getElementById("t-"+b.dataset.more).classList.add("open")));
+
+document.getElementById("buyers").innerHTML = E.buyers.map(b=>`<div class="buyer"><h3>${esc(b.who)}</h3>
+  <p class="row"><b>Wants</b>${esc(b.want)}</p><p class="row"><b>Buys</b>${esc(b.get)}</p>
+  <p class="row never"><b>Never gets</b>${esc(b.never)}</p></div>`).join("");
+document.getElementById("cal").innerHTML = E.calendar.map(c=>
+  `<li><span class="d">${esc(c[0])}</span><span class="w">${esc(c[1])}</span><span class="y">${esc(c[2])}</span></li>`).join("");
+
+const link = (u, text, ghost) => { const h = safeUrl(u);
+  return h ? `<a class="btn${ghost?' ghost':''}" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+           : `<span class="soon">Opens with the ${esc(E.edition)} edition</span>`; };
+document.getElementById("cta").innerHTML = [
+  ["Nominate a firm", "Send the firm's domain and the public pages that say what it does. If the map can place it, it goes on. If it can't, you'll see why.", link(E.nominate_url, "Nominate")],
+  ["Correct a placement", "Every gap sentence and tag traces to a source. Send a better one and the map is re-run. Free, always.", link(E.correct_url, "Send a correction", 1)],
+  ["Employers, sponsors, desks", "Activity Verified profiles, badge licences, presenting slots and Desk Watch. Rates on request.", link(E.contact_url, "Talk to us")],
+].map(c=>`<div class="box"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>${c[2]}</div>`).join("");
+document.getElementById("foot").innerHTML =
+  `Every name here is placed by <a href="./">the Activity Map</a> (data ${esc(S.generated)}). Firm-level only: no people are ranked, named or profiled. ` +
+  `Seeded from ${esc(S.indexes)} public 2026 employer rankings; activity evidence from each firm's own pages.`;
+if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView({behavior:"instant"}); }
+</script>
+</body>
+</html>
